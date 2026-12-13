@@ -1,0 +1,139 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grassclaw/markframe/main/spec.schema.json",
+  "extends": "../theme.json",
+  "attribution": false,
+  "divider": true,
+  "hero": {
+    "wordmark": "snare",
+    "eyebrow": "NETSTAR LABS  ·  TYPOSQUAT DETECTION",
+    "headline": [
+      "Bounded OSA matching,",
+      "zero external deps."
+    ],
+    "headline_second_accent": "cyan",
+    "subtitle": "Build a Set over target brands and find the nearest typosquat within a tight edit budget — with BK-tree indexing, TLD swaps, and weighted OSA.",
+    "chips": [
+      { "label": "Go 1.25+", "accent": "cyan" },
+      { "label": "0 External Deps", "accent": "teal" },
+      { "label": "OSA + BK-Tree", "accent": "blue" },
+      { "label": "Apache-2.0", "accent": "violet" }
+    ],
+    "schematic": {
+      "title": "EDIT MATCHER",
+      "left": { "title": "TARGETS", "sub": "len buckets" },
+      "center": { "title": "OSA DP", "sub1": "k=1..2 prune", "sub2": "row-min abort" },
+      "right": { "title": "NEAREST", "sub": "dist <= k" },
+      "status": "detects squats · sibling to twister",
+      "status_accent": "teal"
+    }
+  },
+  "nav": [
+    { "label": "Quick Start", "url": "#quick-start", "accent": "cyan" },
+    { "label": "Documentation", "url": "#documentation", "accent": "blue" },
+    { "label": "Layout", "url": "#layout", "accent": "teal" },
+    { "label": "Notes", "url": "#notes", "accent": "violet" }
+  ],
+  "cards": [
+    {
+      "eyebrow": "BOUNDED OSA  ·  THREE-ROW DP",
+      "title": "Fast Exact Edit Detection",
+      "accent": "cyan",
+      "url": "#quick-start",
+      "lines": "Buckets targets by rune length, prunes with length and row-min bounds, and returns the closest squat in [1, k].",
+      "footer": "SNARE.GO + DISTANCE.GO"
+    },
+    {
+      "eyebrow": "V0.2 EXTENSIONS  ·  STDLIB ONLY",
+      "title": "BK-Tree, DomainSet & Weights",
+      "accent": "teal",
+      "url": "#layout",
+      "lines": "Sublinear exact lookup via Set.Index, TLD-swap checks via DomainSet.Check, and confusable-weighted NearestWeighted.",
+      "footer": "INDEX · DOMAINSET · WEIGHTED"
+    }
+  ],
+  "blocks": {
+    "snare-pipeline": {
+      "type": "diagram",
+      "variant": "schematic",
+      "title": "SNARE BUILD & BOUNDED QUERY PIPELINE",
+      "meta": "DAMERAU-LEVENSHTEIN (OSA) · ZERO DEPS",
+      "caption": "FIG 1 — LENGTH-BUCKETED TARGET SET INTO BUDGETED OSA DISTANCE WITH ROW-MIN ABORT",
+      "nodes": [
+        {
+          "title": "TARGETS",
+          "sub1": "snare.New(list)",
+          "sub2": "dedup + bucket",
+          "accent": "cyan",
+          "arrow_label": "INDEX"
+        },
+        {
+          "title": "BUDGET",
+          "sub1": "k = 1 (short)",
+          "sub2": "k = 2 (long)",
+          "accent": "blue",
+          "arrow_label": "SCAN"
+        },
+        {
+          "title": "OSA DP",
+          "sub1": "bounded runes",
+          "sub2": "row-min abort",
+          "accent": "violet",
+          "highlight": true,
+          "arrow_label": "MIN"
+        },
+        {
+          "title": "NEAREST",
+          "sub1": "dist in [1, k]",
+          "sub2": "(target, d, ok)",
+          "accent": "teal"
+        }
+      ],
+      "status": "exact match (dist=0) returns false · optional BK-tree Index, DomainSet & NearestWeighted",
+      "status_accent": "teal"
+    },
+    "sec-quickstart": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "quick-start",
+      "index": "01",
+      "eyebrow": "GO LIBRARY & CLI",
+      "title": "Quick Start",
+      "meta": "APP/SNARE · NEAR · DOMAIN",
+      "accent": "cyan"
+    },
+    "sec-docs": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "documentation",
+      "index": "02",
+      "eyebrow": "GUIDES & EXAMPLES",
+      "title": "Documentation",
+      "meta": "DOCS/ + EXAMPLE/",
+      "accent": "blue"
+    },
+    "sec-layout": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "layout",
+      "index": "03",
+      "eyebrow": "SOURCE MAP",
+      "title": "Layout",
+      "meta": "SNARE · DISTANCE · INDEX · CLI",
+      "accent": "teal"
+    },
+    "sec-notes": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "notes",
+      "index": "04",
+      "eyebrow": "SCOPE & BUILD",
+      "title": "Notes",
+      "meta": "GOWORK=OFF · APACHE-2.0",
+      "accent": "violet"
+    }
+  }
+}
