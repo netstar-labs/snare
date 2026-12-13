@@ -1,4 +1,22 @@
-# snare
+<!-- markframe:start -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/hero.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/hero-light.svg"/><img src="./brand/readme/hero.svg" width="100%" alt="snare -- Bounded OSA matching, zero external deps."/></picture>
+</p>
+
+<p align="center">
+  <a href="#quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-quick-start.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-quick-start-light.svg"/><img src="./brand/readme/nav-quick-start.svg" alt="Quick Start"/></picture></a>&nbsp;
+  <a href="#documentation"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-documentation.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-documentation-light.svg"/><img src="./brand/readme/nav-documentation.svg" alt="Documentation"/></picture></a>&nbsp;
+  <a href="#layout"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-layout.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-layout-light.svg"/><img src="./brand/readme/nav-layout.svg" alt="Layout"/></picture></a>&nbsp;
+  <a href="#notes"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-notes.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-notes-light.svg"/><img src="./brand/readme/nav-notes.svg" alt="Notes"/></picture></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/card-fast-exact-edit-detection.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/card-fast-exact-edit-detection-light.svg"/><img src="./brand/readme/card-fast-exact-edit-detection.svg" width="48.8%" alt="Fast Exact Edit Detection"/></picture></a>&nbsp;
+  <a href="#layout"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/card-bk-tree-domainset-weights.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/card-bk-tree-domainset-weights-light.svg"/><img src="./brand/readme/card-bk-tree-domainset-weights.svg" width="48.8%" alt="BK-Tree, DomainSet &amp; Weights"/></picture></a>
+</p>
+
+---
+<!-- markframe:end -->
 
 Edit-distance typosquat detection for Go — **build a `Set` over your targets, query
 for the nearest within a small edit budget**, pure standard library, no
@@ -7,16 +25,18 @@ to `twister`, which *generates* the look-alike domains to hunt for. It is the
 edit-distance sibling of `ditto` — the same build-index-then-query shape,
 Damerau-Levenshtein (OSA) instead of a locality-sensitive hash.
 
-```
-targets []string ─▶ New ─▶ dedup ─▶ bucket by rune length ─▶ Set
-                                                              │
-query ─▶ k = 1 (short) | 2 (long) ─▶ scan buckets within k of len(q)
-                                                              │
-              bounded OSA distance (row-min abort)            ▼
-                            keep smallest dist in [1,k] ─▶ Nearest ─▶ (target, dist, ok)
-```
+<!-- markframe:block:snare-pipeline:start -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/diagram-snare-pipeline.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/diagram-snare-pipeline-light.svg"/><img src="./brand/readme/diagram-snare-pipeline.svg" width="100%" alt="SNARE BUILD &amp; BOUNDED QUERY PIPELINE -- TARGETS → BUDGET → OSA DP → NEAREST"/></picture>
+</p>
+<!-- markframe:block:snare-pipeline:end -->
 
-## Quick start
+<!-- markframe:block:sec-quickstart:start -->
+<a id="quick-start"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-quickstart.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-quickstart-light.svg"/><img src="./brand/readme/section-sec-quickstart.svg" width="100%" alt="01 -- Quick Start"/></picture>
+</p>
+<!-- markframe:block:sec-quickstart:end -->
 
 ```go
 s := snare.New([]string{"paypal", "google", "amazon", "apple"})
@@ -32,7 +52,12 @@ go run ./app/snare near -t targets.txt paypa1 papyal   # nearest per query
 printf 'paypa1\n' | go run ./app/snare near -t targets.txt   # queries on stdin
 ```
 
-## Documentation
+<!-- markframe:block:sec-docs:start -->
+<a id="documentation"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-docs.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-docs-light.svg"/><img src="./brand/readme/section-sec-docs.svg" width="100%" alt="02 -- Documentation"/></picture>
+</p>
+<!-- markframe:block:sec-docs:end -->
 
 - **Start here** — [docs/introduction.md](docs/introduction.md) ·
   [docs/executive-summary.md](docs/executive-summary.md)
@@ -40,7 +65,12 @@ printf 'paypa1\n' | go run ./app/snare near -t targets.txt   # queries on stdin
 - **Operations** — [docs/userguide.md](docs/userguide.md)
 - **Examples** — [example/README.md](example/README.md)
 
-## Layout
+<!-- markframe:block:sec-layout:start -->
+<a id="layout"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-layout.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-layout-light.svg"/><img src="./brand/readme/section-sec-layout.svg" width="100%" alt="03 -- Layout"/></picture>
+</p>
+<!-- markframe:block:sec-layout:end -->
 
 | File | Purpose |
 |---|---|
@@ -52,7 +82,12 @@ printf 'paypa1\n' | go run ./app/snare near -t targets.txt   # queries on stdin
 | [doc.go](doc.go) | package doc — the name metaphor (detects, not generates) and the one-question scope |
 | [app/snare/](app/snare/main.go) | the CLI — `near` (`-index`) · `domain` · `version` |
 
-## Notes
+<!-- markframe:block:sec-notes:start -->
+<a id="notes"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-notes.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-notes-light.svg"/><img src="./brand/readme/section-sec-notes.svg" width="100%" alt="04 -- Notes"/></picture>
+</p>
+<!-- markframe:block:sec-notes:end -->
 
 - Go module `github.com/netstar-labs/snare`. **Standard library only** — no
   dependencies. Build standalone with `GOWORK=off`.
@@ -63,3 +98,11 @@ printf 'paypa1\n' | go run ./app/snare near -t targets.txt   # queries on stdin
 - Combosquats (`paypal-secure`) and homoglyphs are out of scope by design — a
   different signal and a different metric; see
   [docs/architecture.md](docs/architecture.md) § "Deliberately out (YAGNI)".
+
+---
+
+<div align="center">
+
+<sub>Visual modules rendered with [markframe](https://github.com/grassclaw/markframe)</sub>
+
+</div>
